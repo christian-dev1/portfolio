@@ -31,21 +31,18 @@
     "ctaProjects": "See my projects",
     "loading": "Loading profile…",
     "featured": {
-      "title": "Featured projects",
-      "seeAll": "See all projects",
+      "title": "Selected projects",
+      "seeAll": "All projects",
       "loading": "Loading projects…",
-      "empty": "No featured projects yet.",
-      "intro": "A selection of projects I design, build and test end to end."
+      "empty": "No projects to show yet.",
+      "intro": "Real-world projects, from design to testing."
     },
     "downloadCv": "Download my CV",
     "figures": {
       "label": "Key figures",
-      "projects": "projects",
-      "tools": "tools",
-      "founder": "Founder"
-    },
-    "technologies": {
-      "label": "Technologies I use"
+      "projects": "Projects showcased",
+      "tools": "Tools & technologies",
+      "founder": "Founder & CEO"
     }
   },
   "social": {
@@ -97,7 +94,8 @@
       "b-her": "B-HER EMPIRE",
       "collaboration": "Team project"
     },
-    "highlightsLabel": "Highlights"
+    "highlightsLabel": "Highlights",
+    "discover": "Discover the project"
   },
   "tools": {
     "title": "Toolbox",
@@ -120,7 +118,12 @@
     "countLabel": "technologies"
   },
   "footer": {
-    "navLabel": "Secondary links"
+    "navLabel": "Secondary links",
+    "ctaTitle": "Have a project in mind?",
+    "ctaText": "Let's talk about your ideas and needs.",
+    "ctaButton": "Contact me",
+    "navTitle": "Navigation",
+    "networksTitle": "Networks"
   },
   "career": {
     "type": {

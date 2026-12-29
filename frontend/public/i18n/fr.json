@@ -31,21 +31,18 @@
     "ctaProjects": "Voir mes projets",
     "loading": "Chargement du profil…",
     "featured": {
-      "title": "Projets mis en avant",
-      "seeAll": "Voir tous les projets",
+      "title": "Projets sélectionnés",
+      "seeAll": "Tous les projets",
       "loading": "Chargement des projets…",
-      "empty": "Aucun projet mis en avant pour le moment.",
-      "intro": "Une sélection de projets que je conçois, développe et teste de bout en bout."
+      "empty": "Aucun projet à afficher pour le moment.",
+      "intro": "Des projets concrets, de la conception aux tests."
     },
     "downloadCv": "Télécharger mon CV",
     "figures": {
       "label": "Chiffres clés",
-      "projects": "projets",
-      "tools": "outils",
-      "founder": "Fondateur"
-    },
-    "technologies": {
-      "label": "Technologies que j'utilise"
+      "projects": "Projets présentés",
+      "tools": "Outils & technologies",
+      "founder": "Fondateur et PDG"
     }
   },
   "social": {
@@ -97,7 +94,8 @@
       "b-her": "B-HER EMPIRE",
       "collaboration": "Projet en équipe"
     },
-    "highlightsLabel": "Points forts"
+    "highlightsLabel": "Points forts",
+    "discover": "Découvrir le projet"
   },
   "tools": {
     "title": "Boîte à outils",
@@ -120,7 +118,12 @@
     "countLabel": "technologies"
   },
   "footer": {
-    "navLabel": "Liens secondaires"
+    "navLabel": "Liens secondaires",
+    "ctaTitle": "Un projet en tête ?",
+    "ctaText": "Échangeons sur vos idées et vos besoins.",
+    "ctaButton": "Me contacter",
+    "navTitle": "Navigation",
+    "networksTitle": "Réseaux"
   },
   "career": {
     "type": {

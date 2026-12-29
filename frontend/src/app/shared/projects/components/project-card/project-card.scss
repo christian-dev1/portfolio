@@ -125,11 +125,14 @@
   }
 }
 
-/* Logo : il remplit le rond jusqu'à l'anneau, sans liseré clair. Le fond rouge absorbe
-   l'anticrénelage du bord de l'image, qui se fond ainsi dans l'anneau. */
+/* Logo entier sur fond blanc : un logo carré remplit le rond, un logo large (WIMO) n'est pas rogné. */
 .project-card__emblem--logo {
   padding: 0;
-  background-color: var(--color-brand-red);
+  background-color: #ffffff;
+
+  img {
+    object-fit: contain;
+  }
 }
 
 .project-card__content {

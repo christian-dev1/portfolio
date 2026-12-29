@@ -6,14 +6,14 @@
           <p class="hero__founder glass glass--on-brand">{{ 'home.founder' | transloco }}</p>
           <app-availability-badge [availability]="profile.availability" />
         </div>
-        <app-social-links [links]="profile.socialLinks" [only]="heroNetworks" />
+        <app-social-links [links]="profile.socialLinks" [only]="heroNetworks" variant="text" />
       </div>
     </div>
 
-    <div class="hero__band" aria-hidden="true" #band></div>
+    <div class="hero__band" aria-hidden="true"></div>
 
     <div class="hero__identity">
-      <div class="hero__photo" #photo>
+      <div class="hero__photo">
         @if (photoFailed()) {
           <span class="hero__initials" role="img" [attr.aria-label]="'home.photoAlt' | transloco">
             {{ initials() }}
@@ -33,9 +33,7 @@
       <p class="hero__full-name">{{ profile.fullName }}</p>
       <p class="hero__badge">{{ 'home.jobTitle' | transloco }}</p>
 
-      <p class="hero__slogan">
-        <span class="hero__quote" aria-hidden="true">“</span>{{ profile.slogan | localize }}
-      </p>
+      <p class="hero__slogan">{{ profile.slogan | localize }}</p>
       <p class="hero__description">{{ profile.description | localize }}</p>
 
       <div class="hero__actions">
@@ -52,16 +50,6 @@
         [companyName]="profile.company.name"
       />
     </div>
-
-    @if (tools(); as tools) {
-      <ul class="visually-hidden" [attr.aria-label]="'home.technologies.label' | transloco">
-        @for (tool of tools; track tool.id) {
-          <li>{{ tool.name | localize }}</li>
-        }
-      </ul>
-    }
-
-    <app-band-orbit [text]="orbitText()" [band]="band" [ring]="photo" />
   </section>
 } @else if (profileFailed()) {
   <div class="home__status">
@@ -71,4 +59,4 @@
   <p class="home__status">{{ 'home.loading' | transloco }}</p>
 }
 
-<app-featured-projects [projects]="featuredProjects()" [failed]="projectsFailed()" />
+<app-featured-projects [projects]="selectedProjects()" [failed]="projectsFailed()" />

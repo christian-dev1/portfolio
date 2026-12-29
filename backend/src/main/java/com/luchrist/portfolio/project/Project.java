@@ -48,6 +48,11 @@ public class Project {
     @AttributeOverride(name = "en", column = @Column(name = "cover_tagline_en"))
     private LocalizedText coverTagline;
 
+    @Embedded
+    @AttributeOverride(name = "fr", column = @Column(name = "category_fr"))
+    @AttributeOverride(name = "en", column = @Column(name = "category_en"))
+    private LocalizedText category;
+
     private String context;
     private String status;
     private String repositoryUrl;
@@ -99,6 +104,10 @@ public class Project {
 
     public LocalizedText getCoverTagline() {
         return coverTagline;
+    }
+
+    public LocalizedText getCategory() {
+        return category;
     }
 
     public String getContext() {

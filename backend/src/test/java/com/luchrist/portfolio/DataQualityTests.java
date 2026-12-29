@@ -54,6 +54,19 @@ class DataQualityTests {
     }
 
     @Test
+    void everyVisibleProjectHasACategory() {
+        List<String> projectsWithoutCategory = jdbc.queryForList("""
+                SELECT slug
+                FROM project
+                WHERE visible AND category_fr IS NULL
+                """, String.class);
+
+        assertThat(projectsWithoutCategory)
+                .as("projets visibles sans catégorie")
+                .isEmpty();
+    }
+
+    @Test
     void featuredProjectsAreVisible() {
         List<String> hiddenFeaturedProjects = jdbc.queryForList("""
                 SELECT slug

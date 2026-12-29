@@ -6,11 +6,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 2.25rem;
   margin: 0;
-  padding: 0.5rem 1rem;
+  padding: 0 1.125rem;
   border-radius: 999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
 .availability__dot {

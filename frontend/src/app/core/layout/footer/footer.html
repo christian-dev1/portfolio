@@ -11,16 +11,46 @@
   </svg>
 
   <div class="footer__content">
-    @if (profile(); as profile) {
-      <div class="footer__identity">
-        <p class="footer__copyright">© {{ year }} {{ profile.fullName }} — {{ profile.brand }}</p>
-        <nav class="footer__nav" [attr.aria-label]="'footer.navLabel' | transloco">
-          @for (link of links; track link.path) {
-            <a [routerLink]="link.path">{{ link.labelKey | transloco }}</a>
-          }
-        </nav>
+    <div class="footer__cta">
+      <div>
+        <h2 class="footer__cta-title">{{ 'footer.ctaTitle' | transloco }}</h2>
+        <p class="footer__cta-text">{{ 'footer.ctaText' | transloco }}</p>
       </div>
-      <app-social-links [links]="profile.socialLinks" />
+      <a class="footer__cta-button" routerLink="/contact">
+        {{ 'footer.ctaButton' | transloco }}<span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    @if (profile(); as profile) {
+      <div class="footer__columns">
+        <div class="footer__identity">
+          <p class="footer__brand">{{ profile.brand }}</p>
+          <p class="footer__role">{{ 'home.jobTitle' | transloco }}</p>
+        </div>
+
+        <nav class="footer__column" [attr.aria-label]="'footer.navLabel' | transloco">
+          <p class="footer__column-title" aria-hidden="true">{{ 'footer.navTitle' | transloco }}</p>
+          <ul class="footer__nav">
+            @for (link of links; track link.path) {
+              <li>
+                <a [routerLink]="link.path">{{ link.labelKey | transloco }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+
+        <div class="footer__column">
+          <p class="footer__column-title">{{ 'footer.networksTitle' | transloco }}</p>
+          <app-social-links
+            [links]="profile.socialLinks"
+            [only]="networks"
+            variant="text"
+            [separated]="true"
+          />
+        </div>
+      </div>
+
+      <p class="footer__copyright">© {{ year }} {{ profile.fullName }} — {{ profile.brand }}</p>
     }
   </div>
 </footer>

@@ -18,6 +18,8 @@ export interface Project {
   status: ProjectStatus;
   repositoryUrl?: string;
   coverTagline: LocalizedText;
+  /** Secteur affiché au-dessus du nom sur les cartes (ex. « Fintech »). */
+  category?: LocalizedText;
   /** Image de couverture ; sinon une couverture est générée (nom + accroche). */
   coverUrl?: string;
   /** Logo affiché dans l'emblème ; sinon les initiales. */

@@ -1,9 +1,9 @@
+/* Trois colonnes égales séparées par un filet vertical. */
 .figures {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  max-width: 60rem;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -12,8 +12,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 7rem;
-  padding: 0.25rem 1rem;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
 
   & + & {
     border-left: 1px solid var(--color-border);
@@ -22,26 +23,39 @@
 
 .figures__value {
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: 2.375rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  line-height: 1.25;
   color: var(--color-heading);
 }
 
 .figures__value--text {
-  font-size: 1.125rem;
-  line-height: 1.95;
-  letter-spacing: 0.06em;
+  font-size: 1.5625rem;
 }
 
 .figures__label {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
-@media (max-width: 419.98px) {
-  .figures__item + .figures__item {
+/* Mobile : les deux nombres côte à côte, l'entreprise en dessous sur toute la largeur. */
+@media (max-width: 639.98px) {
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.75rem;
+  }
+
+  .figures__item + .figures__item:last-child {
+    grid-column: 1 / -1;
     border-left: 0;
+  }
+
+  .figures__value {
+    font-size: 1.875rem;
+  }
+
+  .figures__value--text {
+    font-size: 1.25rem;
   }
 }

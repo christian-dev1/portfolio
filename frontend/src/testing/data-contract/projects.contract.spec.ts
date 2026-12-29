@@ -27,6 +27,14 @@ describe('API response fixture contract: projects', () => {
     }
   });
 
+  it('should name the category in French and English when there is one', () => {
+    for (const project of projects) {
+      if (project.category !== undefined) {
+        expectLocalizedText(project.category, `${project.id}.category`);
+      }
+    }
+  });
+
   it('should have at least one highlight, each in French and English', () => {
     for (const project of projects) {
       expect(project.highlights.length, `${project.id}.highlights`).toBeGreaterThan(0);

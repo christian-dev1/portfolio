@@ -5,6 +5,26 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la nu
 
 ## [Unreleased]
 
+### Ajouté
+
+- Refonte V2 (maquette Figma « Portfolio LUCHRIST — UI/UX Redesign ») : cartes de projet éditoriales avec visuel, catégorie, résumé et lien « Découvrir le projet ».
+- Catégorie des projets dans l'API (`category`, migration V6) : Fintech, Commerce, Éducation, Projet collaboratif.
+- Logo officiel de WIMO.
+- Pied de page avec appel à l'action « Un projet en tête ? », navigation complète et réseaux.
+
+### Modifié
+
+- Accueil : « Projets sélectionnés » en grille 2 × 2, chiffres clés sans zéro initial et libellés détaillés, slogan sans guillemet, pastille du métier en bleu.
+- Accueil : réseaux de la zone bleue affichés par leur nom (LinkedIn, GitHub, GitLab).
+- Header : menu centré, séparateur avant les préférences, mot-symbole sur une étiquette blanche.
+- Boutons du design system : action principale bleue, action secondaire au contour bleu (50 px de haut).
+- Surfaces blanches en thème clair, fond uni sans halos, aplats bleus en dégradé.
+- Médaillons de logo : le logo reste entier, sans être rogné.
+
+### Supprimé
+
+- Texte des technologies qui défilait autour de la photo et le long de la bande rouge : la ligne rouge est désormais continue.
+
 ## [2.0.0] — 2026-11-06
 
 ### Ajouté

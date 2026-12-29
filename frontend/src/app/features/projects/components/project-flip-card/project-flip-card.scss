@@ -1,6 +1,8 @@
 :host {
   display: block;
   height: 100%;
+  /* Cible d'une ancre /projets#<id> : la carte n'arrive pas sous le header collant. */
+  scroll-margin-top: 6.5rem;
 }
 
 .flip-card {
@@ -117,9 +119,10 @@
   border-radius: 50%;
 }
 
+/* Logo entier sur fond blanc : un logo carré remplit le rond, un logo large (WIMO) n'est pas rogné. */
 .flip-card__logo {
-  object-fit: cover;
-  background-color: var(--color-brand-red);
+  object-fit: contain;
+  background-color: #ffffff;
 }
 
 .flip-card__initials {

@@ -1,6 +1,11 @@
 import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
-import { TitleStrategy, provideRouter, withViewTransitions } from '@angular/router';
+import {
+  TitleStrategy,
+  provideRouter,
+  withInMemoryScrolling,
+  withViewTransitions,
+} from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 
 import { routes } from './app.routes';
@@ -12,7 +17,12 @@ import { TranslatedTitleStrategy } from './core/i18n/translated-title.strategy';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withViewTransitions({ skipInitialTransition: true })),
+    provideRouter(
+      routes,
+      withViewTransitions({ skipInitialTransition: true }),
+      // « Découvrir le projet » mène à /projets#<id> : la page défile jusqu'à la carte.
+      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+    ),
     { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
     provideHttpClient(),
     { provide: CONTACT_MESSAGE_SENDER, useClass: ApiContactSender },

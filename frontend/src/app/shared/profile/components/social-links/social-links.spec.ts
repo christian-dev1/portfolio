@@ -93,4 +93,26 @@ describe('SocialLinks', () => {
     );
     expect(hrefs).toEqual(['https://github.com/example', 'mailto:contact@example.com']);
   });
+
+  it('should display the network names instead of logos in the text variant', async () => {
+    fixture.componentRef.setInput('variant', 'text');
+    await fixture.whenStable();
+
+    const links = Array.from(compiled.querySelectorAll('a'));
+    expect(links.map((link) => link.textContent!.trim())).toEqual(['GitHub', 'GitLab', 'E-mail']);
+    expect(compiled.querySelector('app-brand-icon')).toBeNull();
+    expect(links[0].getAttribute('aria-label')).toBe('GitHub (nouvel onglet)');
+    expect(links[0].getAttribute('target')).toBe('_blank');
+  });
+
+  it('should separate the names with dots only when asked', async () => {
+    fixture.componentRef.setInput('variant', 'text');
+    await fixture.whenStable();
+    const list = compiled.querySelector('.social-links')!;
+    expect(list.classList).not.toContain('social-links--separated');
+
+    fixture.componentRef.setInput('separated', true);
+    await fixture.whenStable();
+    expect(list.classList).toContain('social-links--separated');
+  });
 });

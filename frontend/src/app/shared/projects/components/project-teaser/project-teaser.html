@@ -1,0 +1,28 @@
+@let item = project();
+<article class="teaser">
+  <div class="teaser__visual" [class.teaser__visual--logo]="!item.coverUrl">
+    @if (item.coverUrl; as cover) {
+      <img [src]="cover" alt="" loading="lazy" />
+    } @else if (item.logoUrl; as logo) {
+      <img [src]="logo" alt="" loading="lazy" />
+    } @else {
+      <span class="teaser__initials" aria-hidden="true">{{ initials() }}</span>
+    }
+  </div>
+
+  <div class="teaser__body">
+    @if (item.category; as category) {
+      <p class="teaser__category">{{ category | localize }}</p>
+    }
+    @if (headingLevel() === 2) {
+      <h2 class="teaser__name">{{ item.name }}</h2>
+    } @else {
+      <h3 class="teaser__name">{{ item.name }}</h3>
+    }
+    <p class="teaser__summary">{{ item.summary | localize }}</p>
+    <a class="teaser__link" routerLink="/projets" [fragment]="item.id">
+      {{ 'projects.discover' | transloco }}<span class="visually-hidden"> : {{ item.name }}</span>
+      <span class="link-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>
