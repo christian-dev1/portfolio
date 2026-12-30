@@ -9,7 +9,10 @@ export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 export interface Project {
   id: string;
   name: string;
+  /** Description complète : dépliage de la carte et CV. */
   summary: LocalizedText;
+  /** Phrase unique affichée sur la carte ; à défaut, la description complète. */
+  cardSummary?: LocalizedText;
   /** Points forts affichés en liste à puces dans la carte et dans le CV. */
   highlights: LocalizedText[];
   context: ProjectContext;

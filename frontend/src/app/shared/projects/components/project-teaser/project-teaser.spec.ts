@@ -16,7 +16,7 @@ const PROJECT: Project = {
   roles: ['Backend'],
   technologies: [],
   status: 'in-progress',
-  logoUrl: '/images/projects/vesty-shop-logo.png',
+  logoUrl: '/images/projects/example-logo.png',
   visible: true,
   featured: true,
 };
@@ -109,6 +109,32 @@ describe('ProjectTeaser', () => {
       await fixture.whenStable();
       return compiled.querySelector<HTMLButtonElement>('.teaser__toggle')!;
     }
+
+    it('should show the one-sentence summary on the card and the full one once unfolded', async () => {
+      const toggle = await renderExpandable({
+        ...PROJECT,
+        cardSummary: { fr: 'Prêt-à-porter et sur mesure.', en: 'Ready-to-wear.' },
+      });
+
+      expect(compiled.querySelector('.teaser__summary')!.textContent).toContain(
+        'Prêt-à-porter et sur mesure.',
+      );
+      expect(toggle.textContent).toContain('Voir les détails');
+
+      toggle.click();
+      await fixture.whenStable();
+
+      expect(toggle.textContent).toContain('Masquer les détails');
+      expect(compiled.querySelector('.teaser__description')!.textContent).toContain(
+        'Boutique en ligne.',
+      );
+    });
+
+    it('should not repeat the summary in the details when there is no card summary', async () => {
+      await renderExpandable(PROJECT);
+
+      expect(compiled.querySelector('.teaser__description')).toBeNull();
+    });
 
     it('should toggle a details panel tied to its button', async () => {
       const toggle = await renderExpandable({

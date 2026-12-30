@@ -98,11 +98,12 @@
     },
     "highlightsLabel": "Points forts",
     "discover": "Découvrir le projet",
+    "showDetails": "Voir les détails",
     "hideDetails": "Masquer les détails"
   },
   "tools": {
     "title": "Boîte à outils",
-    "intro": "Les technologies que j'utilise au quotidien, et les projets où je les ai mises en pratique.",
+    "intro": "Les technologies et outils que j'utilise pour concevoir, développer et tester mes applications.",
     "loading": "Chargement de la boîte à outils…",
     "empty": "Aucune technologie à afficher pour le moment.",
     "category": {

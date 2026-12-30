@@ -33,6 +33,12 @@ class ProjectServiceTests {
         assertThat(wimo.technologies()).contains("Spring Boot", "PostgreSQL");
         assertThat(wimo.logoUrl()).isEqualTo("/images/projects/wimo-logo.webp");
         assertThat(wimo.category()).isEqualTo(new LocalizedText("Fintech", "Fintech"));
+        assertThat(wimo.cardSummary())
+                .isEqualTo(new LocalizedText("Application de transfert d'argent.", "Money transfer application."));
+
+        // Pas de logo officiel pour Vesty Shop : la carte affiche son nom.
+        assertThat(projects.get(1).logoUrl()).isNull();
+        assertThat(projects.get(3).coverUrl()).isEqualTo("/images/projects/superapp-cover.jpg");
     }
 
     // NOUVEAU : un projet existant est trouvé

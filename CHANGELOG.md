@@ -12,6 +12,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la nu
 - Logo officiel de WIMO.
 - Pied de page avec appel à l'action « Un projet en tête ? », navigation complète et réseaux ; sur /contact, il remercie de la visite sans renvoyer vers la page.
 - Menu mobile (moins de 900 px) : bouton hamburger, panneau « Navigation » fermé par ×, Échap, un clic dehors ou un lien ; le focus entre dans le panneau puis revient au bouton.
+- Résumé d'une phrase sur les cartes de projet (`cardSummary`, migration V7), en français et en anglais ; la description complète s'affiche au dépliage et dans le CV.
 - Bouton rouge compact `button--accent` (44 px) pour les actions de Contact et du CV.
 
 ### Modifié
@@ -23,7 +24,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la nu
 - Surfaces blanches en thème clair, fond uni sans halos, aplats bleus en dégradé.
 - Médaillons de logo : le logo reste entier, sans être rogné.
 - Bannière des pages : dégradé bleu, sur-titre, titre et introduction, ligne rouge de 6 px ; plus de compteur.
-- Projets : grille de cartes qui se déplient sur place (« Découvrir le projet » / « Masquer les détails ») ; un lien `/projets#id` ouvre la carte visée.
+- Projets : grille de cartes qui se déplient sur place (bouton « Voir les détails » / « Masquer les détails », avec `aria-expanded`) ; un lien `/projets#id` ouvre la carte visée. Le lien vers le dépôt reste une action distincte.
+- Vesty Shop s'affiche par son nom tant que son logo officiel manque ; le logo en spirale, nommé à tort `vesty-shop-logo.png`, est renommé `superapp-reference-logo.png` (ressource SuperApp, non affichée).
+- Outils : introduction « Les technologies et outils que j'utilise pour concevoir, développer et tester mes applications. »
 - Outils : tuiles sobres par catégorie, nom seul.
 - À propos : carte d'identité bleue, cartes grises (En bref, valeurs, entreprise, parcours).
 - CV : en-tête bleu clair avec « Me contacter », cartes grises en deux colonnes ; l'impression A4 reste inchangée.

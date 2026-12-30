@@ -93,6 +93,11 @@
   color: var(--color-text-muted);
 }
 
+.teaser__description {
+  margin: 0;
+  color: var(--color-text);
+}
+
 .teaser__link {
   align-self: flex-start;
   padding: 0;

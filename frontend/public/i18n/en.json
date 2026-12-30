@@ -98,11 +98,12 @@
     },
     "highlightsLabel": "Highlights",
     "discover": "Discover the project",
+    "showDetails": "Show details",
     "hideDetails": "Hide details"
   },
   "tools": {
     "title": "Toolbox",
-    "intro": "The technologies I use every day, and the projects where I put them into practice.",
+    "intro": "The technologies and tools I use to design, build and test applications.",
     "loading": "Loading the toolbox…",
     "empty": "No technologies to display yet.",
     "category": {

@@ -102,12 +102,13 @@ describe('ProjectsPage', () => {
     ).toEqual(['WIMO', 'Sekouh']);
   });
 
-  it('should keep the details folded until « Découvrir le projet » is pressed', async () => {
+  it('should keep the details folded until « Voir les détails » is pressed', async () => {
     const compiled = await setup(of(projects));
     const card = compiled.querySelector('#wimo')!;
     const toggle = card.querySelector<HTMLButtonElement>('.teaser__toggle')!;
 
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.textContent).toContain('Voir les détails');
     expect(card.querySelector<HTMLElement>('.teaser__details')!.hidden).toBe(true);
 
     toggle.click();

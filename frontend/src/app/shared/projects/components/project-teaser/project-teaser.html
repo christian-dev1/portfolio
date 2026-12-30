@@ -27,7 +27,7 @@
     } @else {
       <h3 class="teaser__name">{{ item.name }}</h3>
     }
-    <p class="teaser__summary">{{ item.summary | localize }}</p>
+    <p class="teaser__summary">{{ item.cardSummary ?? item.summary | localize }}</p>
 
     @if (mode() === 'link') {
       <a class="teaser__link" routerLink="/projets" [fragment]="item.id">
@@ -42,13 +42,16 @@
         [attr.aria-controls]="detailsId"
         (click)="toggle()"
       >
-        {{ (expanded() ? 'projects.hideDetails' : 'projects.discover') | transloco
+        {{ (expanded() ? 'projects.hideDetails' : 'projects.showDetails') | transloco
         }}<span class="visually-hidden"> : {{ item.name }}</span>
         <span class="link-arrow" aria-hidden="true">↗</span>
       </button>
 
       <div class="teaser__details" [id]="detailsId" [hidden]="!expanded()">
         <p class="teaser__status">{{ statusKey() | transloco }}</p>
+        @if (item.cardSummary) {
+          <p class="teaser__description">{{ item.summary | localize }}</p>
+        }
 
         <dl class="teaser__facts">
           <div class="teaser__fact">

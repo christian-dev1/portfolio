@@ -27,6 +27,16 @@ describe('API response fixture contract: projects', () => {
     }
   });
 
+  it('should keep the card summary to one sentence in French and English when there is one', () => {
+    for (const project of projects) {
+      if (project.cardSummary !== undefined) {
+        expectLocalizedText(project.cardSummary, `${project.id}.cardSummary`);
+        expect(project.cardSummary.fr).toMatch(/^[^.]+\.$/);
+        expect(project.cardSummary.en).toMatch(/^[^.]+\.$/);
+      }
+    }
+  });
+
   it('should name the category in French and English when there is one', () => {
     for (const project of projects) {
       if (project.category !== undefined) {

@@ -20,6 +20,7 @@ export const PROJECTS_FIXTURE: Project[] = [
     id: 'example-project',
     name: 'Example project',
     summary: { fr: 'Résumé du projet.', en: 'Project summary.' },
+    cardSummary: { fr: 'Phrase de carte.', en: 'Card sentence.' },
     coverTagline: { fr: 'Accroche du projet.', en: 'Project tagline.' },
     category: { fr: 'Éducation', en: 'Education' },
     highlights: [{ fr: 'Point fort.', en: 'Highlight.' }],
