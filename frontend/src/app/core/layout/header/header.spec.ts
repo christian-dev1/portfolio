@@ -37,12 +37,11 @@ describe('Header', () => {
     expect(compiled.querySelector('.header__pill.glass')).not.toBeNull();
   });
 
-  it('should keep accessible names on the language and theme buttons', () => {
+  it('should keep accessible names on the language, theme and menu buttons', () => {
     const buttons = compiled.querySelectorAll('.header__icon-button');
 
-    expect(buttons.length).toBe(2);
-    expect(buttons[0].getAttribute('aria-label')?.trim()).toBeTruthy();
-    expect(buttons[1].getAttribute('aria-label')?.trim()).toBeTruthy();
+    expect(buttons.length).toBe(3);
+    buttons.forEach((button) => expect(button.getAttribute('aria-label')?.trim()).toBeTruthy());
   });
 
   it('should link to the six pages in menu order', () => {
@@ -51,5 +50,35 @@ describe('Header', () => {
     );
 
     expect(hrefs).toEqual(['/', '/projets', '/outils', '/a-propos', '/cv', '/contact']);
+  });
+
+  it('should open the mobile menu from the hamburger button and close it with Escape', async () => {
+    const button = compiled.querySelector<HTMLButtonElement>('.header__menu-button')!;
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(compiled.querySelector('.header__menu')).toBeNull();
+
+    button.click();
+    await fixture.whenStable();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(compiled.querySelectorAll('.header__menu ul a').length).toBe(NAV_ITEMS.length);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await fixture.whenStable();
+    expect(compiled.querySelector('.header__menu')).toBeNull();
+  });
+
+  it('should close the mobile menu with its close button or a link', async () => {
+    const button = compiled.querySelector<HTMLButtonElement>('.header__menu-button')!;
+    button.click();
+    await fixture.whenStable();
+    compiled.querySelector<HTMLButtonElement>('.header__menu-close')!.click();
+    await fixture.whenStable();
+    expect(compiled.querySelector('.header__menu')).toBeNull();
+
+    button.click();
+    await fixture.whenStable();
+    compiled.querySelector<HTMLAnchorElement>('.header__menu ul a')!.click();
+    await fixture.whenStable();
+    expect(compiled.querySelector('.header__menu')).toBeNull();
   });
 });

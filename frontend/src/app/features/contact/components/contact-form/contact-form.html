@@ -1,5 +1,5 @@
 <form
-  class="contact-form glass"
+  class="contact-form"
   aria-labelledby="contact-form-title"
   novalidate
   [formGroup]="form"
@@ -99,7 +99,7 @@
 
   <button
     type="submit"
-    class="button button--primary contact-form__submit"
+    class="button button--accent contact-form__submit"
     [disabled]="state() === 'sending'"
   >
     {{ (state() === 'sending' ? 'contact.form.sending' : 'contact.form.submit') | transloco }}

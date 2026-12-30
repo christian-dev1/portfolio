@@ -75,10 +75,11 @@ describe('ProjectTeaser', () => {
     );
   });
 
-  it('should fall back to the initials and omit a missing category', async () => {
+  it('should fall back to the project name and omit a missing category', async () => {
     await render({ ...PROJECT, logoUrl: undefined, category: undefined });
 
-    expect(compiled.querySelector('.teaser__initials')!.textContent!.trim()).toBe('VS');
+    expect(compiled.querySelector('.teaser__visual')!.classList).toContain('teaser__visual--name');
+    expect(compiled.querySelector('.teaser__visual-name')!.textContent!.trim()).toBe('Vesty Shop');
     expect(compiled.querySelector('.teaser__category')).toBeNull();
   });
 
@@ -89,5 +90,61 @@ describe('ProjectTeaser', () => {
     await fixture.whenStable();
 
     expect((fixture.nativeElement as HTMLElement).querySelector('h2')).not.toBeNull();
+  });
+
+  it('should not show the details panel in link mode', async () => {
+    await render(PROJECT);
+
+    expect(compiled.querySelector('.teaser__details')).toBeNull();
+    expect(compiled.querySelector('button')).toBeNull();
+  });
+
+  describe('in expand mode', () => {
+    async function renderExpandable(project: Project): Promise<HTMLButtonElement> {
+      TestBed.inject(LanguageService).lang.set('fr');
+      fixture = TestBed.createComponent(ProjectTeaser);
+      fixture.componentRef.setInput('project', project);
+      fixture.componentRef.setInput('mode', 'expand');
+      compiled = fixture.nativeElement as HTMLElement;
+      await fixture.whenStable();
+      return compiled.querySelector<HTMLButtonElement>('.teaser__toggle')!;
+    }
+
+    it('should toggle a details panel tied to its button', async () => {
+      const toggle = await renderExpandable({
+        ...PROJECT,
+        technologies: ['Angular'],
+        highlights: [{ fr: 'Commandes sur mesure', en: 'Made-to-measure orders' }],
+        repositoryUrl: 'https://gitlab.com/example/vesty',
+      });
+      const details = compiled.querySelector<HTMLElement>('.teaser__details')!;
+
+      expect(compiled.querySelector('a[href^="/projets"]')).toBeNull();
+      expect(toggle.getAttribute('aria-controls')).toBe(details.id);
+      expect(details.hidden).toBe(true);
+
+      toggle.click();
+      await fixture.whenStable();
+
+      expect(details.hidden).toBe(false);
+      expect(details.textContent).toContain('En développement');
+      expect(details.textContent).toContain('Angular');
+      expect(details.textContent).toContain('Commandes sur mesure');
+      const repository = details.querySelector('a')!;
+      expect(repository.getAttribute('href')).toBe('https://gitlab.com/example/vesty');
+      expect(repository.getAttribute('rel')).toBe('noopener noreferrer');
+
+      toggle.click();
+      await fixture.whenStable();
+      expect(details.hidden).toBe(true);
+    });
+
+    it('should explain that a team project code is private', async () => {
+      const toggle = await renderExpandable({ ...PROJECT, context: 'collaboration' });
+      toggle.click();
+      await fixture.whenStable();
+
+      expect(compiled.querySelector('.teaser__note')!.textContent).toContain('Code non public');
+    });
   });
 });

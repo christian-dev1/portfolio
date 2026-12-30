@@ -2,7 +2,7 @@
 
 @if (profile(); as profile) {
   <div class="about">
-    <aside class="about__identity brand-pattern">
+    <aside class="about__identity">
       <img
         class="about__photo"
         [src]="profile.photoUrl"
@@ -11,26 +11,26 @@
         height="160"
       />
       <p class="about__name">{{ profile.fullName }}</p>
-      <p class="about__role">{{ 'home.jobTitle' | transloco }}</p>
-      <p class="about__location">
-        {{ 'about.basedIn' | transloco }} {{ profile.location | localize }}
+      <p class="about__role">
+        {{ 'home.jobTitle' | transloco }}<br />{{ profile.location | localize }}
       </p>
-      <app-availability-badge [availability]="profile.availability" />
     </aside>
 
     <div class="about__content">
-      <section class="about__bio" aria-labelledby="about-bio-title">
+      <section class="about__card about__bio" aria-labelledby="about-bio-title">
         <h2 id="about-bio-title">{{ 'about.bioTitle' | transloco }}</h2>
         @for (paragraph of profile.bio; track $index) {
           <p>{{ paragraph | localize }}</p>
         }
       </section>
 
-      <section aria-labelledby="about-values-title">
-        <h2 id="about-values-title">{{ 'about.valuesTitle' | transloco }}</h2>
+      <section class="about__values-section" aria-labelledby="about-values-title">
+        <h2 class="about__section-title" id="about-values-title">
+          {{ 'about.valuesTitle' | transloco }}
+        </h2>
         <ul class="about__values" appStagger>
           @for (value of profile.values; track value.id) {
-            <li class="about__value glass">
+            <li class="about__card about__value">
               <h3>{{ value.title | localize }}</h3>
               <p>{{ value.text | localize }}</p>
             </li>
@@ -38,14 +38,13 @@
         </ul>
       </section>
 
-      <section class="about__company glass reveal" aria-labelledby="about-company-title">
-        <p class="about__company-eyebrow">{{ 'about.companyEyebrow' | transloco }}</p>
+      <section class="about__card about__company reveal" aria-labelledby="about-company-title">
         <h2 id="about-company-title">{{ profile.company.name }}</h2>
         <p class="about__company-role">{{ profile.company.role | localize }}</p>
         <p>{{ profile.company.description | localize }}</p>
       </section>
 
-      <section aria-labelledby="about-career-title">
+      <section class="about__card about__career" aria-labelledby="about-career-title">
         <h2 id="about-career-title">{{ 'about.careerTitle' | transloco }}</h2>
         @if (career(); as entries) {
           <app-career-timeline [entries]="entries" />

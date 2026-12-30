@@ -13,12 +13,16 @@
   <div class="footer__content">
     <div class="footer__cta">
       <div>
-        <h2 class="footer__cta-title">{{ 'footer.ctaTitle' | transloco }}</h2>
+        <h2 class="footer__cta-title">
+          {{ (onContactPage() ? 'footer.thanksTitle' : 'footer.ctaTitle') | transloco }}
+        </h2>
         <p class="footer__cta-text">{{ 'footer.ctaText' | transloco }}</p>
       </div>
-      <a class="footer__cta-button" routerLink="/contact">
-        {{ 'footer.ctaButton' | transloco }}<span class="link-arrow" aria-hidden="true">↗</span>
-      </a>
+      @if (!onContactPage()) {
+        <a class="footer__cta-button" routerLink="/contact">
+          {{ 'footer.ctaButton' | transloco }}<span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      }
     </div>
 
     @if (profile(); as profile) {

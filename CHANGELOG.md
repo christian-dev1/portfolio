@@ -10,7 +10,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la nu
 - Refonte V2 (maquette Figma « Portfolio LUCHRIST — UI/UX Redesign ») : cartes de projet éditoriales avec visuel, catégorie, résumé et lien « Découvrir le projet ».
 - Catégorie des projets dans l'API (`category`, migration V6) : Fintech, Commerce, Éducation, Projet collaboratif.
 - Logo officiel de WIMO.
-- Pied de page avec appel à l'action « Un projet en tête ? », navigation complète et réseaux.
+- Pied de page avec appel à l'action « Un projet en tête ? », navigation complète et réseaux ; sur /contact, il remercie de la visite sans renvoyer vers la page.
+- Menu mobile (moins de 900 px) : bouton hamburger, panneau « Navigation » fermé par ×, Échap, un clic dehors ou un lien ; le focus entre dans le panneau puis revient au bouton.
+- Bouton rouge compact `button--accent` (44 px) pour les actions de Contact et du CV.
 
 ### Modifié
 
@@ -20,10 +22,18 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et la nu
 - Boutons du design system : action principale bleue, action secondaire au contour bleu (50 px de haut).
 - Surfaces blanches en thème clair, fond uni sans halos, aplats bleus en dégradé.
 - Médaillons de logo : le logo reste entier, sans être rogné.
+- Bannière des pages : dégradé bleu, sur-titre, titre et introduction, ligne rouge de 6 px ; plus de compteur.
+- Projets : grille de cartes qui se déplient sur place (« Découvrir le projet » / « Masquer les détails ») ; un lien `/projets#id` ouvre la carte visée.
+- Outils : tuiles sobres par catégorie, nom seul.
+- À propos : carte d'identité bleue, cartes grises (En bref, valeurs, entreprise, parcours).
+- CV : en-tête bleu clair avec « Me contacter », cartes grises en deux colonnes ; l'impression A4 reste inchangée.
+- Contact : cartes grises (e-mail, formulaire, WhatsApp) et liste des réseaux à droite.
 
 ### Supprimé
 
 - Texte des technologies qui défilait autour de la photo et le long de la bande rouge : la ligne rouge est désormais continue.
+- Cartes de projet retournables, détails séparés et bouton d'ouverture associé (remplacés par la carte dépliable).
+- Outils : icônes, compteurs, « utilisé dans » et description de catégorie. Contact : logos des réseaux. À propos : badge de disponibilité.
 
 ## [2.0.0] — 2026-11-06
 

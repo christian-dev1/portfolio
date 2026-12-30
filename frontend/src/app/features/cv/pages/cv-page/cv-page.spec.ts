@@ -110,13 +110,16 @@ describe('CvPage', () => {
     expect(header.textContent).toContain('Développeur Backend & QA');
     expect(header.textContent).toContain('Ville');
     expect(header.textContent).not.toContain('Pays');
-    const hrefs = Array.from(header.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    const hrefs = Array.from(header.querySelectorAll('.cv__contact a')).map((a) =>
+      a.getAttribute('href'),
+    );
     expect(hrefs).toEqual([
       'mailto:contact@example.com',
       'https://www.linkedin.com/in/example',
       'https://github.com/example',
       'https://portfolio.example.com/',
     ]);
+    expect(header.querySelector('.cv__contact-cta')!.getAttribute('href')).toBe('/contact');
   });
 
   it('should use the first bio paragraph as the profile summary', async () => {

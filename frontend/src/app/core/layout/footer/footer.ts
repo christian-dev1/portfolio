@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ProfileService } from '../../../shared/profile/data-access/profile.service';
 import { SocialLinks } from '../../../shared/profile/components/social-links/social-links';
@@ -23,4 +25,18 @@ export class Footer {
   protected readonly networks = FOOTER_NETWORKS;
   protected readonly year = new Date().getFullYear();
   protected readonly profile = loadable(this.profileService.getProfile()).value;
+
+  private readonly router = inject(Router);
+  /** Sur /contact, le bandeau remercie au lieu de renvoyer vers la page déjà ouverte. */
+  protected readonly onContactPage = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.isContact()),
+    ),
+    { initialValue: this.isContact() },
+  );
+
+  private isContact(): boolean {
+    return this.router.url.split(/[?#]/)[0] === '/contact';
+  }
 }

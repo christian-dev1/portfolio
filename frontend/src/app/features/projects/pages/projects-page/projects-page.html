@@ -2,15 +2,20 @@
   eyebrowKey="projects.eyebrow"
   titleKey="projects.title"
   introKey="projects.intro"
-  countLabelKey="projects.countLabel"
-  [count]="projects()?.length"
 />
 
 <section class="projects">
   @if (projects(); as projectList) {
     <div class="projects__grid">
       @for (project of projectList; track project.id) {
-        <app-project-flip-card class="reveal" [id]="project.id" [project]="project" />
+        <app-project-teaser
+          class="projects__card reveal"
+          [id]="project.id"
+          [project]="project"
+          [headingLevel]="2"
+          mode="expand"
+          [initiallyExpanded]="target() === project.id"
+        />
       } @empty {
         <p>{{ 'projects.empty' | transloco }}</p>
       }

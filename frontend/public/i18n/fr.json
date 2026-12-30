@@ -6,7 +6,10 @@
     "tools": "Outils",
     "about": "À propos",
     "cv": "CV",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menuTitle": "Navigation",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "theme": {
     "toLight": "Activer le mode clair",
@@ -88,14 +91,14 @@
       "concept": "En conception"
     },
     "eyebrow": "Réalisations",
-    "countLabel": "projets",
     "coverAlt": "Page d'accueil de {{ name }}",
     "tab": {
       "b-her": "B-HER EMPIRE",
       "collaboration": "Projet en équipe"
     },
     "highlightsLabel": "Points forts",
-    "discover": "Découvrir le projet"
+    "discover": "Découvrir le projet",
+    "hideDetails": "Masquer les détails"
   },
   "tools": {
     "title": "Boîte à outils",
@@ -111,15 +114,12 @@
       "environment": "Environnement & outils",
       "ai": "IA & automatisation"
     },
-    "categoryDescription": {
-      "ai": "Intégration de l'IA dans les méthodes de travail : automatisations internes, prompt engineering et assistants IA."
-    },
-    "eyebrow": "Stack technique & QA",
-    "countLabel": "technologies"
+    "eyebrow": "Stack technique & QA"
   },
   "footer": {
     "navLabel": "Liens secondaires",
     "ctaTitle": "Un projet en tête ?",
+    "thanksTitle": "Merci pour votre visite.",
     "ctaText": "Échangeons sur vos idées et vos besoins.",
     "ctaButton": "Me contacter",
     "navTitle": "Navigation",
@@ -136,9 +136,7 @@
     "title": "Qui suis-je ?",
     "intro": "Mon parcours, ce qui me guide et l'entreprise que je construis.",
     "bioTitle": "En bref",
-    "basedIn": "Basé à",
     "valuesTitle": "Ce qui me guide",
-    "companyEyebrow": "L'entreprise que j'ai fondée",
     "careerTitle": "Parcours",
     "loading": "Chargement…"
   },
@@ -163,7 +161,6 @@
     "eyebrow": "Contact",
     "title": "Me contacter",
     "intro": "Une question, un projet, une mission ? Écrivez-moi ou retrouvez-moi sur mes réseaux.",
-    "countLabel": "réseaux",
     "emailTitle": "Par e-mail",
     "copy": "Copier l'adresse",
     "copied": "Copié ✓",

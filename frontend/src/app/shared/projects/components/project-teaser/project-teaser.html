@@ -1,12 +1,20 @@
 @let item = project();
-<article class="teaser">
-  <div class="teaser__visual" [class.teaser__visual--logo]="!item.coverUrl">
+<article
+  class="teaser"
+  [class.teaser--link]="mode() === 'link'"
+  [class.teaser--expanded]="expanded()"
+>
+  <div
+    class="teaser__visual"
+    [class.teaser__visual--logo]="!item.coverUrl && item.logoUrl"
+    [class.teaser__visual--name]="!item.coverUrl && !item.logoUrl"
+  >
     @if (item.coverUrl; as cover) {
       <img [src]="cover" alt="" loading="lazy" />
     } @else if (item.logoUrl; as logo) {
       <img [src]="logo" alt="" loading="lazy" />
     } @else {
-      <span class="teaser__initials" aria-hidden="true">{{ initials() }}</span>
+      <span class="teaser__visual-name" aria-hidden="true">{{ item.name }}</span>
     }
   </div>
 
@@ -20,9 +28,70 @@
       <h3 class="teaser__name">{{ item.name }}</h3>
     }
     <p class="teaser__summary">{{ item.summary | localize }}</p>
-    <a class="teaser__link" routerLink="/projets" [fragment]="item.id">
-      {{ 'projects.discover' | transloco }}<span class="visually-hidden"> : {{ item.name }}</span>
-      <span class="link-arrow" aria-hidden="true">↗</span>
-    </a>
+
+    @if (mode() === 'link') {
+      <a class="teaser__link" routerLink="/projets" [fragment]="item.id">
+        {{ 'projects.discover' | transloco }}<span class="visually-hidden"> : {{ item.name }}</span>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+    } @else {
+      <button
+        type="button"
+        class="teaser__link teaser__toggle"
+        [attr.aria-expanded]="expanded()"
+        [attr.aria-controls]="detailsId"
+        (click)="toggle()"
+      >
+        {{ (expanded() ? 'projects.hideDetails' : 'projects.discover') | transloco
+        }}<span class="visually-hidden"> : {{ item.name }}</span>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </button>
+
+      <div class="teaser__details" [id]="detailsId" [hidden]="!expanded()">
+        <p class="teaser__status">{{ statusKey() | transloco }}</p>
+
+        <dl class="teaser__facts">
+          <div class="teaser__fact">
+            <dt>{{ 'projects.roleLabel' | transloco }}</dt>
+            <dd>
+              <ul class="teaser__chips">
+                @for (role of item.roles; track role) {
+                  <li>{{ role }}</li>
+                }
+              </ul>
+            </dd>
+          </div>
+          @if (item.technologies.length > 0) {
+            <div class="teaser__fact">
+              <dt>{{ 'projects.technologiesLabel' | transloco }}</dt>
+              <dd>
+                <ul class="teaser__chips">
+                  @for (technology of item.technologies; track technology) {
+                    <li>{{ technology }}</li>
+                  }
+                </ul>
+              </dd>
+            </div>
+          }
+        </dl>
+
+        @if (item.highlights.length > 0) {
+          <ul class="teaser__highlights" [attr.aria-label]="'projects.highlightsLabel' | transloco">
+            @for (highlight of item.highlights; track $index) {
+              <li>{{ highlight | localize }}</li>
+            }
+          </ul>
+        }
+
+        @if (item.repositoryUrl; as url) {
+          <a class="teaser__repository" [href]="url" target="_blank" rel="noopener noreferrer">
+            {{ 'projects.repositoryLink' | transloco }}
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+        } @else if (item.context === 'collaboration') {
+          <p class="teaser__note">{{ 'projects.privateCode' | transloco }}</p>
+        }
+      </div>
+    }
   </div>
 </article>

@@ -2,7 +2,7 @@
 
 @if (profile(); as profile) {
   <div class="cv">
-    <header class="cv__header glass">
+    <header class="cv__header">
       <div class="cv__identity">
         <img
           class="cv__photo cv__print-only"
@@ -53,19 +53,24 @@
           </li>
         }
       </ul>
-      <app-cv-download-button />
+      <div class="cv__actions">
+        <a class="button button--accent cv__contact-cta" routerLink="/contact">{{
+          'footer.ctaButton' | transloco
+        }}</a>
+        <app-cv-download-button />
+      </div>
     </header>
 
     <div class="cv__layout">
       <div class="cv__main">
-        <section aria-labelledby="cv-profile-title">
+        <section class="cv__card" aria-labelledby="cv-profile-title">
           <h2 id="cv-profile-title">{{ 'cv.profile' | transloco }}</h2>
           @if (profile.bio[0]; as summary) {
             <p>{{ summary | localize }}</p>
           }
         </section>
 
-        <section class="reveal" aria-labelledby="cv-projects-title">
+        <section class="cv__card reveal" aria-labelledby="cv-projects-title">
           <h2 id="cv-projects-title">{{ 'cv.projects' | transloco }}</h2>
           @if (projects(); as projects) {
             <app-cv-projects [projects]="projects" />
@@ -74,7 +79,7 @@
           }
         </section>
 
-        <section class="reveal" aria-labelledby="cv-career-title">
+        <section class="cv__card reveal" aria-labelledby="cv-career-title">
           <h2 id="cv-career-title">{{ 'cv.career' | transloco }}</h2>
           @if (career(); as entries) {
             <app-career-timeline [entries]="entries" />
@@ -85,7 +90,7 @@
       </div>
 
       <aside class="cv__side">
-        <section class="cv__box glass reveal" aria-labelledby="cv-skills-title">
+        <section class="cv__card cv__box reveal" aria-labelledby="cv-skills-title">
           <h2 id="cv-skills-title">{{ 'cv.skills' | transloco }}</h2>
           @if (skills(); as skills) {
             <dl class="cv__skills">
@@ -104,7 +109,7 @@
           <a class="cv__more link" routerLink="/outils">{{ 'cv.skillsLink' | transloco }}</a>
         </section>
 
-        <section class="cv__box glass reveal" aria-labelledby="cv-qualities-title">
+        <section class="cv__card cv__box reveal" aria-labelledby="cv-qualities-title">
           <h2 id="cv-qualities-title">{{ 'cv.qualities' | transloco }}</h2>
           <ul>
             @for (quality of profile.qualities; track $index) {
@@ -113,7 +118,7 @@
           </ul>
         </section>
 
-        <section class="cv__box glass reveal" aria-labelledby="cv-languages-title">
+        <section class="cv__card cv__box reveal" aria-labelledby="cv-languages-title">
           <h2 id="cv-languages-title">{{ 'cv.languages' | transloco }}</h2>
           <ul>
             @for (language of profile.languages; track $index) {
@@ -122,7 +127,7 @@
           </ul>
         </section>
 
-        <section class="cv__box glass reveal" aria-labelledby="cv-interests-title">
+        <section class="cv__card cv__box reveal" aria-labelledby="cv-interests-title">
           <h2 id="cv-interests-title">{{ 'cv.interests' | transloco }}</h2>
           <ul>
             @for (interest of profile.interests; track $index) {
@@ -134,7 +139,7 @@
         @if (contactConfig(); as config) {
           @if (config.whatsapp || (complete && config.phones.length > 0)) {
             <section
-              class="cv__box cv__direct glass"
+              class="cv__card cv__box cv__direct"
               [class.cv__direct--complete]="complete"
               aria-labelledby="cv-direct-title"
             >

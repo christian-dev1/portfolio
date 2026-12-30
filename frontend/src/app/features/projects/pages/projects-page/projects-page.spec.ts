@@ -1,19 +1,13 @@
-import { ToolService } from '../../../../shared/tools/data-access/tool.service';
-import { ApplicationRef, Component, input } from '@angular/core';
+import { ApplicationRef } from '@angular/core';
 import { failingOnce } from '../../../../../testing/failing-once';
-import { ProjectFlipCard } from '../../components/project-flip-card/project-flip-card';
 import { TestBed } from '@angular/core/testing';
-import { NEVER, Observable, of } from 'rxjs';
+import { ActivatedRoute, provideRouter } from '@angular/router';
+import { BehaviorSubject, NEVER, Observable, of } from 'rxjs';
 import { provideTranslocoForTests } from '../../../../../testing/transloco-testing';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { ProjectsPage } from './projects-page';
 import { ProjectService } from '../../../../shared/projects/data-access/project.service';
 import { Project } from '../../../../shared/projects/models/project.model';
-
-@Component({ selector: 'app-project-flip-card', template: '' })
-class ProjectCardStub {
-  readonly project = input.required<Project>();
-}
 
 const projects: Project[] = [
   {
@@ -47,18 +41,15 @@ const projects: Project[] = [
 async function setup(
   projects$: Observable<Project[]>,
   lang: 'fr' | 'en' = 'fr',
+  fragment: string | null = null,
 ): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     imports: [ProjectsPage, provideTranslocoForTests()],
     providers: [
-      { provide: ToolService, useValue: { getPublicTools: () => of([]) } },
+      provideRouter([]),
+      { provide: ActivatedRoute, useValue: { fragment: new BehaviorSubject(fragment) } },
       { provide: ProjectService, useValue: { getPublicProjects: () => projects$ } },
     ],
-  });
-
-  TestBed.overrideComponent(ProjectsPage, {
-    remove: { imports: [ProjectFlipCard] },
-    add: { imports: [ProjectCardStub] },
   });
 
   TestBed.inject(LanguageService).lang.set(lang);
@@ -71,7 +62,7 @@ describe('ProjectsPage', () => {
   it('should display one card per project', async () => {
     const compiled = await setup(of(projects));
 
-    expect(compiled.querySelectorAll('app-project-flip-card').length).toBe(2);
+    expect(compiled.querySelectorAll('app-project-teaser').length).toBe(2);
   });
 
   it('should display a message when there is no project', async () => {
@@ -101,10 +92,42 @@ describe('ProjectsPage', () => {
     expect(titles[0].closest('app-page-banner')).not.toBeNull();
   });
 
-  it('should count the displayed projects in the banner', async () => {
+  it('should give each card the project id as anchor and a level-2 name', async () => {
     const compiled = await setup(of(projects));
 
-    expect(compiled.querySelector('.page-banner__count')!.textContent).toBe('02');
+    const cards = compiled.querySelectorAll('app-project-teaser');
+    expect([...cards].map((card) => card.id)).toEqual(['wimo', 'sekouh']);
+    expect(
+      [...compiled.querySelectorAll('app-project-teaser h2')].map((h) => h.textContent),
+    ).toEqual(['WIMO', 'Sekouh']);
+  });
+
+  it('should keep the details folded until « Découvrir le projet » is pressed', async () => {
+    const compiled = await setup(of(projects));
+    const card = compiled.querySelector('#wimo')!;
+    const toggle = card.querySelector<HTMLButtonElement>('.teaser__toggle')!;
+
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(card.querySelector<HTMLElement>('.teaser__details')!.hidden).toBe(true);
+
+    toggle.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(toggle.textContent).toContain('Masquer les détails');
+    expect(card.querySelector<HTMLElement>('.teaser__details')!.hidden).toBe(false);
+    expect(card.querySelector('.teaser__details')!.textContent).toContain('Spring Boot');
+  });
+
+  it('should unfold the project targeted from the home page', async () => {
+    const compiled = await setup(of(projects), 'fr', 'sekouh');
+
+    expect(compiled.querySelector('#sekouh .teaser__toggle')!.getAttribute('aria-expanded')).toBe(
+      'true',
+    );
+    expect(compiled.querySelector('#wimo .teaser__toggle')!.getAttribute('aria-expanded')).toBe(
+      'false',
+    );
   });
 
   it('should offer a retry when projects cannot be loaded, then display them', async () => {
@@ -120,6 +143,6 @@ describe('ProjectsPage', () => {
 
     expect(calls()).toBe(callsBeforeRetry + 1);
     expect(compiled.querySelector('app-content-unavailable')).toBeNull();
-    expect(compiled.querySelectorAll('app-project-flip-card').length).toBe(2);
+    expect(compiled.querySelectorAll('app-project-teaser').length).toBe(2);
   });
 });

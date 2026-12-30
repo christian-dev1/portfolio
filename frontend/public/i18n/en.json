@@ -6,7 +6,10 @@
     "tools": "Tools",
     "about": "About",
     "cv": "CV",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menuTitle": "Navigation",
+    "openMenu": "Open the menu",
+    "closeMenu": "Close the menu"
   },
   "theme": {
     "toLight": "Switch to light mode",
@@ -88,14 +91,14 @@
       "concept": "In design"
     },
     "eyebrow": "Work",
-    "countLabel": "projects",
     "coverAlt": "{{ name }} home page",
     "tab": {
       "b-her": "B-HER EMPIRE",
       "collaboration": "Team project"
     },
     "highlightsLabel": "Highlights",
-    "discover": "Discover the project"
+    "discover": "Discover the project",
+    "hideDetails": "Hide details"
   },
   "tools": {
     "title": "Toolbox",
@@ -111,15 +114,12 @@
       "environment": "Environment & tools",
       "ai": "AI & Automation"
     },
-    "categoryDescription": {
-      "ai": "Bringing AI into everyday workflows: internal automations, prompt engineering and AI assistants."
-    },
-    "eyebrow": "Tech stack & QA",
-    "countLabel": "technologies"
+    "eyebrow": "Tech stack & QA"
   },
   "footer": {
     "navLabel": "Secondary links",
     "ctaTitle": "Have a project in mind?",
+    "thanksTitle": "Thanks for stopping by.",
     "ctaText": "Let's talk about your ideas and needs.",
     "ctaButton": "Contact me",
     "navTitle": "Navigation",
@@ -136,9 +136,7 @@
     "title": "Who am I?",
     "intro": "My journey, what drives me and the company I'm building.",
     "bioTitle": "In short",
-    "basedIn": "Based in",
     "valuesTitle": "What drives me",
-    "companyEyebrow": "The company I founded",
     "careerTitle": "Journey",
     "loading": "Loading…"
   },
@@ -163,7 +161,6 @@
     "eyebrow": "Contact",
     "title": "Get in touch",
     "intro": "A question, a project, an assignment? Email me or find me on social media.",
-    "countLabel": "networks",
     "emailTitle": "By email",
     "copy": "Copy address",
     "copied": "Copied ✓",
