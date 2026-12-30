@@ -9,7 +9,10 @@ export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 export interface Project {
   id: string;
   name: string;
+  /** Description complète : dépliage de la carte et CV. */
   summary: LocalizedText;
+  /** Phrase unique affichée sur la carte ; à défaut, la description complète. */
+  cardSummary?: LocalizedText;
   /** Points forts affichés en liste à puces dans la carte et dans le CV. */
   highlights: LocalizedText[];
   context: ProjectContext;
@@ -18,6 +21,8 @@ export interface Project {
   status: ProjectStatus;
   repositoryUrl?: string;
   coverTagline: LocalizedText;
+  /** Secteur affiché au-dessus du nom sur les cartes (ex. « Fintech »). */
+  category?: LocalizedText;
   /** Image de couverture ; sinon une couverture est générée (nom + accroche). */
   coverUrl?: string;
   /** Logo affiché dans l'emblème ; sinon les initiales. */

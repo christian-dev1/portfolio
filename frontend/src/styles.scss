@@ -5,6 +5,9 @@
   --color-brand-blue: #1e3a8a;
   --color-brand-red: #dc2626;
   --color-brand-red-hover: #b91c1c;
+  --color-brand-blue-hover: #172f73;
+  /* Dégradé diagonal des aplats bleus (zone d'accueil, bannières). */
+  --gradient-brand: linear-gradient(110deg, #17347a 0%, #1e3a8a 45%, #2a4a9c 100%);
   --color-on-brand: #ffffff;
   --color-on-brand-muted: rgba(255, 255, 255, 0.85);
   /* Encre foncée sur un fond de marque clair (ex. survol GitLab). */
@@ -20,11 +23,18 @@
   --color-accent-text: #b91c1c;
   --color-on-primary: #ffffff;
   --color-background: #eef2fb;
-  --color-surface: #f3f4f6;
+  --color-surface: #ffffff;
   --color-text: #111827;
+  /* Texte secondaire plus soutenu (liens de navigation). */
+  --color-text-soft: #334155;
   --color-text-muted: #4b5563;
   --color-border: #d6deef;
   --color-tag-bg: rgba(30, 58, 138, 0.08);
+  /* Pastille du métier sous le nom (accueil). */
+  --color-badge-bg: #dfe7f7;
+  --color-card-muted: #f3f4f6;
+  --color-field-frame: #9aadd5;
+  --color-control-border: #64748b;
   --color-status-bg: #fef3c7;
   --color-status-text: #92400e;
   --color-focus: #1e3a8a;
@@ -35,12 +45,10 @@
   --glass-bg-fallback: #ffffff;
   --glass-border: rgba(30, 58, 138, 0.14);
   --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
-  --glass-on-brand-bg: rgba(255, 255, 255, 0.14);
-  --glass-on-brand-border: rgba(255, 255, 255, 0.3);
+  --glass-on-brand-bg: rgba(255, 255, 255, 0.1);
+  --glass-on-brand-border: rgba(255, 255, 255, 0.24);
 
   /* Décor */
-  --halo-blue: rgba(59, 91, 219, 0.14);
-  --halo-red: rgba(220, 38, 38, 0.08);
   --pattern-dot: rgba(255, 255, 255, 0.16);
   --shadow-lift: 0 16px 40px rgba(15, 23, 42, 0.14);
   /* Ombre neutre, courte et peu floue, sous les ronds à anneau rouge : aucun halo coloré. */
@@ -73,9 +81,14 @@
   --color-background: #0a1230;
   --color-surface: #131c45;
   --color-text: #f1f5f9;
+  --color-text-soft: #e2e8f0;
   --color-text-muted: #cbd5e1;
   --color-border: #2a3563;
   --color-tag-bg: rgba(255, 255, 255, 0.08);
+  --color-badge-bg: #1e2d63;
+  --color-card-muted: var(--color-surface);
+  --color-field-frame: #3b5294;
+  --color-control-border: #64748b;
   --color-status-bg: rgba(251, 191, 36, 0.15);
   --color-status-text: #fcd34d;
   --color-focus: #93c5fd;
@@ -85,8 +98,6 @@
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 
-  --halo-blue: rgba(37, 99, 235, 0.32);
-  --halo-red: rgba(220, 38, 38, 0.2);
   --shadow-lift: 0 16px 40px rgba(0, 0, 0, 0.45);
   --shadow-ring: 0 2px 4px rgba(0, 0, 0, 0.45);
   --color-tile-bg: rgba(255, 255, 255, 0.06);
@@ -99,25 +110,12 @@
 }
 
 body {
-  position: relative;
   margin: 0;
   overflow-x: clip;
   font-family: var(--font-body);
   line-height: 1.5;
   color: var(--color-text);
   background-color: var(--color-background);
-}
-
-/* Halos décoratifs : un seul calque fixe qui ne dépasse jamais de la fenêtre. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 0% 0%, var(--halo-blue), transparent 45%),
-    radial-gradient(circle at 100% 100%, var(--halo-red), transparent 45%);
 }
 
 h1,
@@ -151,8 +149,11 @@ h3 {
 .brand-pattern {
   --color-focus: var(--color-focus-on-brand);
   background-color: var(--color-brand-blue);
-  background-image: radial-gradient(var(--pattern-dot) 1.2px, transparent 1.6px);
-  background-size: 18px 18px;
+  background-image:
+    radial-gradient(var(--pattern-dot) 1.1px, transparent 1.5px), var(--gradient-brand);
+  background-size:
+    18px 18px,
+    100% 100%;
   color: var(--color-on-brand);
 }
 
@@ -172,10 +173,11 @@ h3 {
   /* Neutralise le style natif quand la classe est posée sur un <button>. */
   border: 0;
   background: none;
-  font-size: inherit;
+  font-size: 1rem;
   cursor: pointer;
-  min-height: 2.75rem;
-  padding: 0.625rem 1.5rem;
+  /* 50 px de haut, comme les actions du design system. */
+  min-height: 3.125rem;
+  padding: 0.75rem 1.75rem;
   border-radius: 999px;
   font-family: var(--font-heading);
   font-weight: 700;
@@ -185,8 +187,22 @@ h3 {
     transform 0.2s ease;
 
   &--primary {
-    background-color: var(--color-brand-red);
+    background-color: var(--color-brand-blue);
     color: var(--color-on-brand);
+
+    &:hover {
+      background-color: var(--color-brand-blue-hover);
+      transform: translateY(-1px);
+    }
+  }
+
+  /* Action rouge compacte (44 px) des cartes Contact et CV. */
+  &--accent {
+    min-height: 2.75rem;
+    padding: 0.625rem 1.5rem;
+    background-color: var(--color-brand-red);
+    color: #ffffff;
+    font-size: 0.9375rem;
 
     &:hover {
       background-color: var(--color-brand-red-hover);
@@ -195,11 +211,11 @@ h3 {
   }
 
   &--secondary {
-    border: 2px solid var(--color-accent-text);
-    color: var(--color-accent-text);
+    border: 1.5px solid var(--color-heading);
+    color: var(--color-heading);
 
     &:hover {
-      background-color: var(--color-accent-soft);
+      background-color: var(--color-tag-bg);
     }
   }
 }
@@ -357,7 +373,6 @@ h3 {
       background: none;
     }
 
-    body::before,
     app-header,
     app-footer {
       display: none;

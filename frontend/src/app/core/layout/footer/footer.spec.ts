@@ -42,10 +42,18 @@ describe('Footer', () => {
     expect(copyright!.textContent).toContain('Noutchom Noumbiap Christian Luther — LUCHRIST');
   });
 
-  it('should display the social links from the profile', () => {
-    const links = compiled.querySelectorAll('app-social-links a');
+  it('should name the filled-in LinkedIn, GitHub and GitLab links in the networks column', () => {
+    const names = Array.from(compiled.querySelectorAll('app-social-links a')).map((a) =>
+      a.textContent!.trim(),
+    );
 
-    expect(links.length).toBe(3);
+    // LinkedIn n'a pas d'URL dans le profil de test ; l'e-mail reste réservé à /contact.
+    expect(names).toEqual(['GitHub', 'GitLab']);
+  });
+
+  it('should invite visitors to get in touch through the contact page', () => {
+    expect(compiled.querySelector('.footer__cta h2')!.textContent).toContain('Un projet en tête ?');
+    expect(compiled.querySelector('.footer__cta-button')!.getAttribute('href')).toBe('/contact');
   });
 
   it('should hide the decorative diagonal from assistive technologies', () => {
@@ -54,11 +62,11 @@ describe('Footer', () => {
     expect(edge!.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('should repeat discreet links to the about, CV and contact pages', () => {
+  it('should repeat every page of the main navigation', () => {
     const hrefs = Array.from(compiled.querySelectorAll('.footer__nav a')).map((a) =>
       a.getAttribute('href'),
     );
 
-    expect(hrefs).toEqual(['/a-propos', '/cv', '/contact']);
+    expect(hrefs).toEqual(['/', '/projets', '/outils', '/a-propos', '/cv', '/contact']);
   });
 });

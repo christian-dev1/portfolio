@@ -6,7 +6,10 @@
     "tools": "Tools",
     "about": "About",
     "cv": "CV",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menuTitle": "Navigation",
+    "openMenu": "Open the menu",
+    "closeMenu": "Close the menu"
   },
   "theme": {
     "toLight": "Switch to light mode",
@@ -31,21 +34,18 @@
     "ctaProjects": "See my projects",
     "loading": "Loading profile…",
     "featured": {
-      "title": "Featured projects",
-      "seeAll": "See all projects",
+      "title": "Selected projects",
+      "seeAll": "All projects",
       "loading": "Loading projects…",
-      "empty": "No featured projects yet.",
-      "intro": "A selection of projects I design, build and test end to end."
+      "empty": "No projects to show yet.",
+      "intro": "Real-world projects, from design to testing."
     },
     "downloadCv": "Download my CV",
     "figures": {
       "label": "Key figures",
-      "projects": "projects",
-      "tools": "tools",
-      "founder": "Founder"
-    },
-    "technologies": {
-      "label": "Technologies I use"
+      "projects": "Projects showcased",
+      "tools": "Tools & technologies",
+      "founder": "Founder & CEO"
     }
   },
   "social": {
@@ -91,17 +91,19 @@
       "concept": "In design"
     },
     "eyebrow": "Work",
-    "countLabel": "projects",
     "coverAlt": "{{ name }} home page",
     "tab": {
       "b-her": "B-HER EMPIRE",
       "collaboration": "Team project"
     },
-    "highlightsLabel": "Highlights"
+    "highlightsLabel": "Highlights",
+    "discover": "Discover the project",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details"
   },
   "tools": {
     "title": "Toolbox",
-    "intro": "The technologies I use every day, and the projects where I put them into practice.",
+    "intro": "The technologies and tools I use to design, build and test applications.",
     "loading": "Loading the toolbox…",
     "empty": "No technologies to display yet.",
     "category": {
@@ -113,14 +115,16 @@
       "environment": "Environment & tools",
       "ai": "AI & Automation"
     },
-    "categoryDescription": {
-      "ai": "Bringing AI into everyday workflows: internal automations, prompt engineering and AI assistants."
-    },
-    "eyebrow": "Tech stack & QA",
-    "countLabel": "technologies"
+    "eyebrow": "Tech stack & QA"
   },
   "footer": {
-    "navLabel": "Secondary links"
+    "navLabel": "Secondary links",
+    "ctaTitle": "Have a project in mind?",
+    "thanksTitle": "Thanks for stopping by.",
+    "ctaText": "Let's talk about your ideas and needs.",
+    "ctaButton": "Contact me",
+    "navTitle": "Navigation",
+    "networksTitle": "Networks"
   },
   "career": {
     "type": {
@@ -133,9 +137,7 @@
     "title": "Who am I?",
     "intro": "My journey, what drives me and the company I'm building.",
     "bioTitle": "In short",
-    "basedIn": "Based in",
     "valuesTitle": "What drives me",
-    "companyEyebrow": "The company I founded",
     "careerTitle": "Journey",
     "loading": "Loading…"
   },
@@ -160,7 +162,6 @@
     "eyebrow": "Contact",
     "title": "Get in touch",
     "intro": "A question, a project, an assignment? Email me or find me on social media.",
-    "countLabel": "networks",
     "emailTitle": "By email",
     "copy": "Copy address",
     "copied": "Copied ✓",

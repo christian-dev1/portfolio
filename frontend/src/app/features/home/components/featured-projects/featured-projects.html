@@ -1,21 +1,18 @@
 <section class="featured" aria-labelledby="featured-title">
-  <div class="featured__intro reveal">
-    <h2 id="featured-title" class="featured__title">{{ 'home.featured.title' | transloco }}</h2>
-    <p class="featured__lead">{{ 'home.featured.intro' | transloco }}</p>
-    <a class="featured__see-all link" routerLink="/projets">
-      {{ 'home.featured.seeAll' | transloco }}
+  <header class="featured__head reveal">
+    <div>
+      <h2 id="featured-title" class="featured__title">{{ 'home.featured.title' | transloco }}</h2>
+      <p class="featured__lead">{{ 'home.featured.intro' | transloco }}</p>
+    </div>
+    <a class="featured__see-all" routerLink="/projets">
+      {{ 'home.featured.seeAll' | transloco }}<span class="link-arrow" aria-hidden="true">↗</span>
     </a>
-  </div>
+  </header>
 
   @if (projects(); as projects) {
     <div class="featured__grid">
       @for (project of projects; track project.id) {
-        <app-project-card
-          class="reveal"
-          [project]="project"
-          [headingLevel]="3"
-          [swappable]="true"
-        />
+        <app-project-teaser class="reveal" [project]="project" />
       } @empty {
         <p>{{ 'home.featured.empty' | transloco }}</p>
       }

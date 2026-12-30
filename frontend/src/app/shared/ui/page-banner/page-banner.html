@@ -1,23 +1,8 @@
-<div class="page-banner brand-pattern">
+<div class="page-banner">
   <div class="page-banner__inner">
-    <div class="page-banner__text">
-      <p class="page-banner__eyebrow glass glass--on-brand">{{ eyebrowKey() | transloco }}</p>
-      <h1 class="page-banner__title">{{ titleKey() | transloco }}</h1>
-      <p class="page-banner__intro">{{ introKey() | transloco }}</p>
-    </div>
-
-    @if (shownCount(); as shownCount) {
-      <div class="page-banner__counter" aria-hidden="true">
-        <span class="page-banner__count" [appCountUp]="shownCount.value"></span>
-        <span class="page-banner__count-label">{{ countLabelKey()! | transloco }}</span>
-      </div>
-    }
+    <p class="page-banner__eyebrow">{{ eyebrowKey() | transloco }}</p>
+    <h1 class="page-banner__title">{{ titleKey() | transloco }}</h1>
+    <p class="page-banner__intro">{{ introKey() | transloco }}</p>
   </div>
 </div>
-<div class="page-banner__band" aria-hidden="true">
-  <div class="page-banner__ticker">
-    @for (copy of [0, 1]; track copy) {
-      <span>{{ technologyText().repeat(4) }}</span>
-    }
-  </div>
-</div>
+<div class="page-banner__band" aria-hidden="true"></div>

@@ -130,13 +130,16 @@ describe('HomePage', () => {
     expect(compiled.textContent).toContain('Founder · B-HER EMPIRE');
   });
 
-  it('should link to GitLab, GitHub and the email address from the profile', async () => {
+  it('should link to GitLab and GitHub from the profile, by name', async () => {
     const compiled = await setup();
 
     const banner = compiled.querySelector('.hero__banner')!;
-    expect(banner.querySelector('a[href="https://gitlab.com/example"]')).not.toBeNull();
-    expect(banner.querySelector('a[href="https://github.com/example"]')).not.toBeNull();
-    expect(banner.querySelector('a[href="mailto:contact@example.com"]')).not.toBeNull();
+    expect(banner.querySelector('a[href="https://gitlab.com/example"]')!.textContent).toContain(
+      'GitLab',
+    );
+    expect(banner.querySelector('a[href="https://github.com/example"]')!.textContent).toContain(
+      'GitHub',
+    );
   });
 
   it('should display the photo with a translated alt text and explicit dimensions', async () => {
@@ -168,18 +171,18 @@ describe('HomePage', () => {
     expect(cta.textContent).toContain('Voir mes projets');
   });
 
-  it('should display the featured projects as cards with level 3 headings', async () => {
+  it('should display the selected projects as cards with level 3 headings', async () => {
     const compiled = await setup();
 
-    const cards = compiled.querySelectorAll('.featured app-project-card');
-    expect(cards.length).toBe(1);
+    const cards = compiled.querySelectorAll('.featured app-project-teaser');
+    expect(cards.length).toBe(2);
     expect(cards[0].querySelector('h3')!.textContent).toContain('WIMO');
   });
 
-  it('should display a message when there is no featured project', async () => {
-    const compiled = await setup({ projects$: of([otherProject]) });
+  it('should display a message when there is no project', async () => {
+    const compiled = await setup({ projects$: of([]) });
 
-    expect(compiled.textContent).toContain('Aucun projet mis en avant pour le moment.');
+    expect(compiled.textContent).toContain('Aucun projet à afficher pour le moment.');
   });
 
   it('should display a loading message while featured projects are loading', async () => {
@@ -216,23 +219,14 @@ describe('HomePage', () => {
     expect(compiled.querySelector('.home__marquee')).toBeNull();
   });
 
-  it('should list the visible technologies for screen readers in the hero', async () => {
+  it('should keep the red signature line continuous, without orbiting text', async () => {
     const compiled = await setup();
 
-    const list = compiled.querySelector('.hero ul.visually-hidden')!;
-    const names = Array.from(list.querySelectorAll('li')).map((li) => li.textContent!.trim());
-    expect(names).toEqual(['java', 'docker', 'git']);
-    expect(list.getAttribute('aria-label')).toBe("Technologies que j'utilise");
+    expect(compiled.querySelector('.hero__band')!.getAttribute('aria-hidden')).toBe('true');
+    expect(compiled.querySelector('app-band-orbit')).toBeNull();
   });
 
-  it('should add the decorative orbiting logos to the hero, hidden from screen readers', async () => {
-    const compiled = await setup();
-
-    const orbit = compiled.querySelector('.hero app-band-orbit')!;
-    expect(orbit.getAttribute('aria-hidden')).toBe('true');
-  });
-
-  it('should only show LinkedIn, GitHub, GitLab and email in the blue zone', async () => {
+  it('should only show LinkedIn, GitHub and GitLab in the blue zone', async () => {
     const compiled = await setup({ profile: WITH_ALL_NETWORKS });
 
     const hrefs = Array.from(compiled.querySelectorAll('.hero__banner app-social-links a')).map(
@@ -242,7 +236,6 @@ describe('HomePage', () => {
       'https://example.com/linkedin',
       'https://github.com/example',
       'https://gitlab.com/example',
-      'mailto:contact@example.com',
     ]);
   });
 
@@ -250,18 +243,21 @@ describe('HomePage', () => {
     const compiled = await setup();
 
     const figures = compiled.querySelector('app-key-figures')!.textContent!.replace(/\s+/g, ' ');
-    expect(figures).toContain('02 projets');
-    expect(figures).toContain('03 outils');
+    expect(figures).toContain('2 Projets présentés');
+    expect(figures).toContain('3 Outils & technologies');
     expect(figures).toContain('B-HER EMPIRE');
   });
 
-  it('should only show featured projects in the featured section', async () => {
-    const compiled = await setup();
+  it('should show featured projects first, then the others, four at most', async () => {
+    const extra = (id: string): Project => ({ ...otherProject, id, name: id });
+    const compiled = await setup({
+      projects$: of([otherProject, extra('a'), featuredProject, extra('b'), extra('c')]),
+    });
 
     const names = Array.from(compiled.querySelectorAll('.featured h3')).map((h3) =>
       h3.textContent!.trim(),
     );
-    expect(names).toEqual(['WIMO']);
+    expect(names).toEqual(['WIMO', 'Other', 'a', 'b']);
   });
 
   it('should hide the CV download button while there is no PDF for the current language', async () => {
@@ -292,7 +288,7 @@ describe('HomePage', () => {
 
     expect(calls()).toBe(callsBeforeRetry + 1);
     expect(compiled.querySelector('app-content-unavailable')).toBeNull();
-    expect(compiled.querySelectorAll('app-project-card').length).toBe(1);
+    expect(compiled.querySelectorAll('app-project-teaser').length).toBe(2);
     expect(compiled.querySelector('h1')).not.toBeNull();
   });
 });

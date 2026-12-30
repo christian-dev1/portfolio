@@ -1,13 +1,13 @@
 <ul class="figures" [attr.aria-label]="'home.figures.label' | transloco">
   @if (projectCount(); as count) {
     <li class="figures__item">
-      <strong class="figures__value" [appCountUp]="count"></strong>&ngsp;
+      <strong class="figures__value" [appCountUp]="count" [countUpDigits]="1"></strong>&ngsp;
       <span class="figures__label">{{ 'home.figures.projects' | transloco }}</span>
     </li>
   }
   @if (toolCount(); as count) {
     <li class="figures__item">
-      <strong class="figures__value" [appCountUp]="count"></strong>&ngsp;
+      <strong class="figures__value" [appCountUp]="count" [countUpDigits]="1"></strong>&ngsp;
       <span class="figures__label">{{ 'home.figures.tools' | transloco }}</span>
     </li>
   }

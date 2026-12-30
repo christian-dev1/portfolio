@@ -43,10 +43,21 @@ public class Project {
     @AttributeOverride(name = "en", column = @Column(name = "summary_en"))
     private LocalizedText summary;
 
+    /** Phrase unique affichée sur les cartes ; la description longue reste au dépliage. */
+    @Embedded
+    @AttributeOverride(name = "fr", column = @Column(name = "card_summary_fr"))
+    @AttributeOverride(name = "en", column = @Column(name = "card_summary_en"))
+    private LocalizedText cardSummary;
+
     @Embedded
     @AttributeOverride(name = "fr", column = @Column(name = "cover_tagline_fr"))
     @AttributeOverride(name = "en", column = @Column(name = "cover_tagline_en"))
     private LocalizedText coverTagline;
+
+    @Embedded
+    @AttributeOverride(name = "fr", column = @Column(name = "category_fr"))
+    @AttributeOverride(name = "en", column = @Column(name = "category_en"))
+    private LocalizedText category;
 
     private String context;
     private String status;
@@ -97,8 +108,16 @@ public class Project {
         return summary;
     }
 
+    public LocalizedText getCardSummary() {
+        return cardSummary;
+    }
+
     public LocalizedText getCoverTagline() {
         return coverTagline;
+    }
+
+    public LocalizedText getCategory() {
+        return category;
     }
 
     public String getContext() {

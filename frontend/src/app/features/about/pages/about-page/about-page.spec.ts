@@ -59,14 +59,13 @@ describe('AboutPage', () => {
     expect(text).toContain('Second paragraph.');
   });
 
-  it('should keep an identity card with name, job, city and availability in the side column', async () => {
+  it('should keep an identity card with name, job and city in the side column', async () => {
     const compiled = await setup(of(CAREER), 'en');
 
     const identity = compiled.querySelector('aside.about__identity')!.textContent!;
     expect(identity).toContain('Noutchom Noumbiap Christian Luther');
     expect(identity).toContain('Backend Developer & QA');
     expect(identity).toContain('City, Country');
-    expect(identity).toContain('Available remotely');
   });
 
   it('should display the photo with a translated alt text', async () => {

@@ -39,3 +39,36 @@
     }
   }
 }
+
+/* Variante texte : noms des réseaux en ligne (zone bleue de l'accueil, footer). */
+.social-links--text {
+  justify-content: flex-start;
+  gap: 0 0.75rem;
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.social-links__text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-on-brand);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 80% / 0 1px;
+  transition: background-size 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+.social-links--separated li + li::before {
+  content: '·';
+  margin-right: 0.75rem;
+  color: var(--color-on-brand-muted);
+}

@@ -54,6 +54,32 @@ class DataQualityTests {
     }
 
     @Test
+    void everyVisibleProjectHasACategory() {
+        List<String> projectsWithoutCategory = jdbc.queryForList("""
+                SELECT slug
+                FROM project
+                WHERE visible AND category_fr IS NULL
+                """, String.class);
+
+        assertThat(projectsWithoutCategory)
+                .as("projets visibles sans catégorie")
+                .isEmpty();
+    }
+
+    @Test
+    void everyVisibleProjectHasAOneSentenceCardSummary() {
+        List<String> projectsWithoutCardSummary = jdbc.queryForList("""
+                SELECT slug
+                FROM project
+                WHERE visible AND (card_summary_fr IS NULL OR card_summary_fr !~ '^[^.]+\\.$')
+                """, String.class);
+
+        assertThat(projectsWithoutCardSummary)
+                .as("projets visibles sans résumé court d'une phrase")
+                .isEmpty();
+    }
+
+    @Test
     void featuredProjectsAreVisible() {
         List<String> hiddenFeaturedProjects = jdbc.queryForList("""
                 SELECT slug

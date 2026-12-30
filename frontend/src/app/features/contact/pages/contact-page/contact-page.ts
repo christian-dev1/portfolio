@@ -5,7 +5,6 @@ import { WhatsappButton } from '../../../../shared/contact-config/components/wha
 import { ContactConfigService } from '../../../../shared/contact-config/data-access/contact-config.service';
 import { ProfileService } from '../../../../shared/profile/data-access/profile.service';
 import { toSocialLinkViews } from '../../../../shared/profile/models/social-link-view';
-import { BrandIcon } from '../../../../shared/ui/brand-icon/brand-icon';
 import { PageBanner } from '../../../../shared/ui/page-banner/page-banner';
 import { Stagger } from '../../../../shared/ui/stagger/stagger';
 import { loadable } from '../../../../shared/ui/content-unavailable/loadable';
@@ -18,7 +17,7 @@ const FEEDBACK_DURATION_MS = 4000;
 
 @Component({
   selector: 'app-contact-page',
-  imports: [TranslocoPipe, PageBanner, BrandIcon, WhatsappButton, Stagger, ContactForm],
+  imports: [TranslocoPipe, PageBanner, WhatsappButton, Stagger, ContactForm],
   templateUrl: './contact-page.html',
   styleUrl: './contact-page.scss',
 })

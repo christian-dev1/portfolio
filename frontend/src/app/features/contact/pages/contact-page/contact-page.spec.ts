@@ -50,9 +50,9 @@ describe('ContactPage', () => {
     document.getSelection()?.removeAllRanges();
   });
 
-  it('should have a single h1 and count the filled-in networks in the banner', () => {
+  it('should have a single h1 and one tile per filled-in network', () => {
     expect(compiled.querySelectorAll('h1').length).toBe(1);
-    expect(compiled.querySelector('.page-banner__count')!.textContent).toBe('03');
+    expect(compiled.querySelectorAll('.contact__tile').length).toBe(3);
   });
 
   it('should display the email address as selectable text with a mailto link', () => {

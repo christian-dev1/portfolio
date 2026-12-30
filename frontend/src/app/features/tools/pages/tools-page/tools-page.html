@@ -1,47 +1,16 @@
-<app-page-banner
-  eyebrowKey="tools.eyebrow"
-  titleKey="tools.title"
-  introKey="tools.intro"
-  countLabelKey="tools.countLabel"
-  [count]="toolCount()"
-/>
+<app-page-banner eyebrowKey="tools.eyebrow" titleKey="tools.title" introKey="tools.intro" />
 
 <div class="tools">
   @if (groups(); as groupList) {
     @for (group of groupList; track group.category) {
-      <section class="tools__rail" [attr.aria-labelledby]="'tools-' + group.category">
-        <div class="tools__rail-head">
-          <span class="tools__rail-count" aria-hidden="true">{{ group.count }}</span>
-          <h2 class="tools__rail-title" [id]="'tools-' + group.category">
-            {{ group.labelKey | transloco }}
-          </h2>
-          @if (group.category === 'ai') {
-            <p class="tools__category-description">
-              {{ 'tools.categoryDescription.ai' | transloco }}
-            </p>
-          }
-        </div>
+      <section class="tools__group" [attr.aria-labelledby]="'tools-' + group.category">
+        <h2 class="tools__title" [id]="'tools-' + group.category">
+          {{ group.labelKey | transloco }}
+        </h2>
 
         <ul class="tools__grid" appStagger>
-          @for (tile of group.tiles; track tile.tool.id) {
-            <li class="tools__tile glass">
-              <span class="tools__logo" [style.--brand-color]="tile.icon?.color">
-                @if (tile.icon; as icon) {
-                  <app-brand-icon [icon]="icon" [size]="24" />
-                } @else {
-                  <span class="tools__monogram" aria-hidden="true">{{ tile.tool.monogram }}</span>
-                }
-              </span>
-              <span class="tools__text">
-                <strong class="tools__name">{{ tile.tool.name | localize }}</strong
-                >&ngsp;
-                <span class="tools__used-in">
-                  @for (place of tile.tool.usedIn; track $index) {
-                    {{ place | localize }}{{ $last ? '' : ', ' }}
-                  }
-                </span>
-              </span>
-            </li>
+          @for (tool of group.tools; track tool.id) {
+            <li class="tools__tile">{{ tool.name | localize }}</li>
           }
         </ul>
       </section>

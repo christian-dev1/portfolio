@@ -44,7 +44,7 @@ describe('FeaturedProjects', () => {
   it('should introduce the section with a title, a lead and a link to all projects', async () => {
     await render([PROJECT]);
 
-    expect(compiled.querySelector('h2')!.textContent).toContain('Projets mis en avant');
+    expect(compiled.querySelector('h2')!.textContent).toContain('Projets sélectionnés');
     expect(compiled.querySelector('.featured__lead')!.textContent!.trim()).not.toBe('');
     expect(compiled.querySelector('.featured__see-all')!.getAttribute('href')).toBe('/projets');
   });
@@ -52,7 +52,7 @@ describe('FeaturedProjects', () => {
   it('should display one card per project with a level 3 heading', async () => {
     await render([PROJECT]);
 
-    expect(compiled.querySelector('app-project-card h3')!.textContent).toContain('WIMO');
+    expect(compiled.querySelector('app-project-teaser h3')!.textContent).toContain('WIMO');
   });
 
   it('should display loading and empty states', async () => {
@@ -61,6 +61,6 @@ describe('FeaturedProjects', () => {
 
     fixture.componentRef.setInput('projects', []);
     await fixture.whenStable();
-    expect(compiled.textContent).toContain('Aucun projet mis en avant');
+    expect(compiled.textContent).toContain('Aucun projet à afficher');
   });
 });

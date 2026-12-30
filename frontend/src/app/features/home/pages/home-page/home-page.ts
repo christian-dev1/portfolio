@@ -1,4 +1,3 @@
-import { LanguageService } from '../../../../core/i18n/language.service';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -12,12 +11,14 @@ import { ProjectService } from '../../../../shared/projects/data-access/project.
 import { ToolService } from '../../../../shared/tools/data-access/tool.service';
 import { ContentUnavailable } from '../../../../shared/ui/content-unavailable/content-unavailable';
 import { loadable } from '../../../../shared/ui/content-unavailable/loadable';
-import { BandOrbit } from '../../components/band-orbit/band-orbit';
 import { FeaturedProjects } from '../../components/featured-projects/featured-projects';
 import { KeyFigures } from '../../components/key-figures/key-figures';
 
-/** Réseaux affichés dans la zone bleue ; tous les autres restent dans le footer et sur /contact. */
-const HERO_NETWORKS: readonly SocialNetwork[] = ['linkedin', 'github', 'gitlab', 'email'];
+/** Réseaux affichés dans la zone bleue ; tous les autres restent sur /contact. */
+const HERO_NETWORKS: readonly SocialNetwork[] = ['linkedin', 'github', 'gitlab'];
+
+/** Nombre de cartes de la section « Projets sélectionnés » (une grille 2 × 2). */
+const SELECTED_PROJECT_COUNT = 4;
 
 @Component({
   selector: 'app-home-page',
@@ -28,7 +29,6 @@ const HERO_NETWORKS: readonly SocialNetwork[] = ['linkedin', 'github', 'gitlab',
     AvailabilityBadge,
     SocialLinks,
     KeyFigures,
-    BandOrbit,
     FeaturedProjects,
     CvDownloadButton,
     ContentUnavailable,
@@ -48,21 +48,20 @@ export class HomePage {
   protected readonly profileFailed = this.profileLoad.failed;
   private readonly projects = this.projectsLoad.value;
   protected readonly projectsFailed = this.projectsLoad.failed;
-  protected readonly tools = loadable(this.toolService.getPublicTools()).value;
+  private readonly tools = loadable(this.toolService.getPublicTools()).value;
 
-  protected readonly featuredProjects = computed(() =>
-    this.projects()?.filter((project) => project.featured),
-  );
+  /** Projets mis en avant d'abord, puis les autres dans l'ordre des données. */
+  protected readonly selectedProjects = computed(() => {
+    const projects = this.projects();
+    if (!projects) {
+      return undefined;
+    }
+    const featured = projects.filter((project) => project.featured);
+    const others = projects.filter((project) => !project.featured);
+    return [...featured, ...others].slice(0, SELECTED_PROJECT_COUNT);
+  });
   protected readonly projectCount = computed(() => this.projects()?.length);
   protected readonly toolCount = computed(() => this.tools()?.length);
-
-  private readonly language = inject(LanguageService);
-  protected readonly orbitText = computed(
-    () =>
-      (this.tools() ?? [])
-        .map((tool) => tool.name[this.language.lang()].toUpperCase())
-        .join(' · ') + ' · ',
-  );
 
   /** Passe à true si la photo ne charge pas : on affiche alors les initiales. */
   protected readonly photoFailed = signal(false);

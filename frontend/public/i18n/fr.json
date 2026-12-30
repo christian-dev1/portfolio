@@ -6,7 +6,10 @@
     "tools": "Outils",
     "about": "À propos",
     "cv": "CV",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menuTitle": "Navigation",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "theme": {
     "toLight": "Activer le mode clair",
@@ -31,21 +34,18 @@
     "ctaProjects": "Voir mes projets",
     "loading": "Chargement du profil…",
     "featured": {
-      "title": "Projets mis en avant",
-      "seeAll": "Voir tous les projets",
+      "title": "Projets sélectionnés",
+      "seeAll": "Tous les projets",
       "loading": "Chargement des projets…",
-      "empty": "Aucun projet mis en avant pour le moment.",
-      "intro": "Une sélection de projets que je conçois, développe et teste de bout en bout."
+      "empty": "Aucun projet à afficher pour le moment.",
+      "intro": "Des projets concrets, de la conception aux tests."
     },
     "downloadCv": "Télécharger mon CV",
     "figures": {
       "label": "Chiffres clés",
-      "projects": "projets",
-      "tools": "outils",
-      "founder": "Fondateur"
-    },
-    "technologies": {
-      "label": "Technologies que j'utilise"
+      "projects": "Projets présentés",
+      "tools": "Outils & technologies",
+      "founder": "Fondateur et PDG"
     }
   },
   "social": {
@@ -91,17 +91,19 @@
       "concept": "En conception"
     },
     "eyebrow": "Réalisations",
-    "countLabel": "projets",
     "coverAlt": "Page d'accueil de {{ name }}",
     "tab": {
       "b-her": "B-HER EMPIRE",
       "collaboration": "Projet en équipe"
     },
-    "highlightsLabel": "Points forts"
+    "highlightsLabel": "Points forts",
+    "discover": "Découvrir le projet",
+    "showDetails": "Voir les détails",
+    "hideDetails": "Masquer les détails"
   },
   "tools": {
     "title": "Boîte à outils",
-    "intro": "Les technologies que j'utilise au quotidien, et les projets où je les ai mises en pratique.",
+    "intro": "Les technologies et outils que j'utilise pour concevoir, développer et tester mes applications.",
     "loading": "Chargement de la boîte à outils…",
     "empty": "Aucune technologie à afficher pour le moment.",
     "category": {
@@ -113,14 +115,16 @@
       "environment": "Environnement & outils",
       "ai": "IA & automatisation"
     },
-    "categoryDescription": {
-      "ai": "Intégration de l'IA dans les méthodes de travail : automatisations internes, prompt engineering et assistants IA."
-    },
-    "eyebrow": "Stack technique & QA",
-    "countLabel": "technologies"
+    "eyebrow": "Stack technique & QA"
   },
   "footer": {
-    "navLabel": "Liens secondaires"
+    "navLabel": "Liens secondaires",
+    "ctaTitle": "Un projet en tête ?",
+    "thanksTitle": "Merci pour votre visite.",
+    "ctaText": "Échangeons sur vos idées et vos besoins.",
+    "ctaButton": "Me contacter",
+    "navTitle": "Navigation",
+    "networksTitle": "Réseaux"
   },
   "career": {
     "type": {
@@ -133,9 +137,7 @@
     "title": "Qui suis-je ?",
     "intro": "Mon parcours, ce qui me guide et l'entreprise que je construis.",
     "bioTitle": "En bref",
-    "basedIn": "Basé à",
     "valuesTitle": "Ce qui me guide",
-    "companyEyebrow": "L'entreprise que j'ai fondée",
     "careerTitle": "Parcours",
     "loading": "Chargement…"
   },
@@ -160,7 +162,6 @@
     "eyebrow": "Contact",
     "title": "Me contacter",
     "intro": "Une question, un projet, une mission ? Écrivez-moi ou retrouvez-moi sur mes réseaux.",
-    "countLabel": "réseaux",
     "emailTitle": "Par e-mail",
     "copy": "Copier l'adresse",
     "copied": "Copié ✓",

@@ -31,15 +31,19 @@ describe('KeyFigures', () => {
     TestBed.inject(LanguageService).lang.set('fr');
   });
 
-  it('should display the counts on two digits and the founder role', async () => {
+  it('should display the counts without leading zeros and the founder role', async () => {
     await render({ projectCount: 4, toolCount: 18 });
 
-    expect(items()).toEqual(['04 projets', '18 outils', 'B-HER EMPIRE Fondateur']);
+    expect(items()).toEqual([
+      '4 Projets présentés',
+      '18 Outils & technologies',
+      'B-HER EMPIRE Fondateur et PDG',
+    ]);
   });
 
   it('should not display a count that is not loaded yet', async () => {
     await render({ toolCount: 18 });
 
-    expect(items()).toEqual(['18 outils', 'B-HER EMPIRE Fondateur']);
+    expect(items()).toEqual(['18 Outils & technologies', 'B-HER EMPIRE Fondateur et PDG']);
   });
 });
