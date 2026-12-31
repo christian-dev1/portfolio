@@ -46,7 +46,7 @@ describe('TranslatedTitleStrategy', () => {
     language.lang.set('en');
     TestBed.tick();
 
-    expect(title.getTitle()).toBe('LUCHRIST — Home');
+    expect(title.getTitle()).toBe('LUCHRIST — Backend & QA Developer');
   });
 
   it('should translate the new route title after a navigation', async () => {
